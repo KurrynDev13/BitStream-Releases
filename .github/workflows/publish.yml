@@ -29,7 +29,7 @@ jobs:
           target=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
           gh release create "$tag" "$win" "$apk" Compatibility-sources.zip SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$target" \
-            --title "BitStream $tag for Windows x64 and Android ARM64" --notes-file notes.md --latest
+            --title "BitStream $tag" --notes-file notes.md --latest
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" \
             --jq '.assets[] | [(.digest | sub("^sha256:"; "")), .name] | join("  ")' | sort > "$RUNNER_TEMP/uploaded"
           sha256sum "$win" "$apk" Compatibility-sources.zip SHA256SUMS.txt | sort | diff -u "$RUNNER_TEMP/uploaded" -
